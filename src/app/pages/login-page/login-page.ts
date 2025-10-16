@@ -1,0 +1,37 @@
+import { Component, inject, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthService } from '../../auth/auth.service';
+
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-login-page',
+  imports: [ReactiveFormsModule],
+  templateUrl: './login-page.html',
+  styleUrl: './login-page.scss',
+})
+export class LoginPage {
+  authService = inject(AuthService);
+  router = inject(Router);
+
+  isPasswordVisible = signal<boolean>(false);
+
+  form = new FormGroup({
+    username: new FormControl(null, Validators.required),
+    password: new FormControl(null, [Validators.required, Validators.pattern(/^\d+$/)]),
+  });
+
+  onSubmit() {
+    console.log(this.isPasswordVisible, 'ds');
+    this.isPasswordVisible.set(true);
+    // Проверяет данные на бэке
+    if (this.form.valid) {
+      this.router.navigate(['']);
+      //@ts-ignore
+      // Проверяет данные на бэке
+      // this.authService.login(this.form.value).subscribe((res) => {
+      //   this.router.navigate(['']);
+      // });
+    }
+  }
+}

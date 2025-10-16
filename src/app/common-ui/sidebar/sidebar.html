@@ -1,0 +1,16 @@
+<img src="/assets/svg/logo-small.svg" alt="smallLogo" class="ml16 mb20" />
+
+<nav>
+  <ul class="main-menu-list">
+    @for(menuItem of menuItems;track menuItem){
+    <li>
+      <button class="menu-item">
+        <img [src]="'/assets/svg/' + menuItem.icon + '.svg'" [alt]="menuItem.icon + 'Logo'" />
+        <span>{{ menuItem.label }}</span>
+      </button>
+    </li>
+    }
+  </ul>
+</nav>
+
+<button class="btn mb20" (click)="goToLogin()">Сменить аккаунт</button>
