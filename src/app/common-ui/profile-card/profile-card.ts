@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { Profile } from '../../data/interfaces/profile.interface';
 import { ImgUrlPipe } from '../../helpers/pipes/img-url-pipe';
 
@@ -7,7 +7,9 @@ import { ImgUrlPipe } from '../../helpers/pipes/img-url-pipe';
   imports: [ImgUrlPipe],
   templateUrl: './profile-card.html',
   styleUrl: './profile-card.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class ProfileCard {
-  @Input() profile!: Profile;
+  @Input({ required: true }) profile!: Profile;
 }

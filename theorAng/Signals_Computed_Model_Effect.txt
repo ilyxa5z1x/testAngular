@@ -1,0 +1,81 @@
+1. Signal
+Signal — это реактивная переменная. Когда её значение меняется, Angular автоматически обновляет всё, что зависит от этого значения.
+
+import { Component, signal } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `<p>Счётчик: {{ count() }}</p>`,
+})
+export class CounterComponent {
+  count = signal(0); // Создаём сигнал с начальным значением 0
+
+  increment() {
+    this.count.update((value) => value + 1); // Меняем значение сигнала
+  }
+}
+count() — это сигнал. В шаблоне его значение автоматически обновляется при изменении.
+update() — метод для изменения значения сигнала.
+
+2. Computed
+Computed — это вычисляемое значение, которое автоматически обновляется, если изменяются сигналы, от которых оно зависит.
+import { Component, signal, computed } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `
+    <p>Счётчик: {{ count() }}</p>
+    <p>Удвоенный счётчик: {{ doubleCount() }}</p>
+  `,
+})
+export class CounterComponent {
+  count = signal(0);
+  doubleCount = computed(() => this.count() * 2); // Вычисляемое значение
+
+  increment() {
+    this.count.update((value) => value + 1);
+  }
+}
+doubleCount — это вычисляемое значение, которое всегда равно count() * 2.Оно автоматически обновляется, если меняется count.
+
+3. Model
+Model — это двустороннее связывание данных (two-way binding) для сигналов. Позволяет автоматически обновлять значение сигнала при изменении в UI (например, в <input>).
+import { Component, model } from '@angular/core';
+
+@Component({
+  selector: 'app-name-editor',
+  template: `
+    <input [(ngModel)]="name">
+    <p>Привет, {{ name() }}!</p>
+  `,
+})
+export class NameEditorComponent {
+  name = model(''); // Двустороннее связывание для сигнала
+}
+model — это сигнал, который автоматически обновляется при изменении в <input>.
+
+
+4. Effect
+Effect — это побочный эффект, который выполняется при изменении сигналов. Например, логирование, отправка данных на сервер и т.д.
+
+import { Component, signal, effect } from '@angular/core';
+
+@Component({
+  selector: 'app-counter',
+  template: `<p>Счётчик: {{ count() }}</p>`,
+})
+export class CounterComponent {
+  count = signal(0);
+
+  constructor() {
+    effect(() => {
+      console.log('Счётчик изменился:', this.count());
+    });
+  }
+
+  increment() {
+    this.count.update((value) => value + 1);
+  }
+}
+effect — выполняется каждый раз, когда меняется count.
+Внутри effect можно делать что угодно: логировать, отправлять данные и т.д.

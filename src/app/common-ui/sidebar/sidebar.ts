@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { SidebarMenu } from '../../data/interfaces/sidebar.interface';
 import { Router } from '@angular/router';
 
@@ -7,10 +7,13 @@ import { Router } from '@angular/router';
   imports: [],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class Sidebar {
-  router = inject(Router);
-  menuItems: SidebarMenu[] = [
+  private router = inject(Router);
+  
+  readonly menuItems: SidebarMenu[] = [
     { label: 'Моя страница', icon: 'home', link: '' },
     { label: 'Чаты', icon: 'chats', link: 'chats' },
     { label: 'Поиск', icon: 'search', link: 'search' },

@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../auth/auth.service';
 
@@ -9,6 +9,7 @@ import { Router } from '@angular/router';
   imports: [ReactiveFormsModule],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
   authService = inject(AuthService);
@@ -22,7 +23,6 @@ export class LoginPage {
   });
 
   onSubmit() {
-    console.log(this.isPasswordVisible, 'ds');
     this.isPasswordVisible.set(true);
     // Проверяет данные на бэке
     if (this.form.valid) {

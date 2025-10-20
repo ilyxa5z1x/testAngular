@@ -1,0 +1,65 @@
+ Change Detection Strategy (стратегия обнаружения изменений) - механизм, который определяет, как и когда Angular проверяет компоненты на наличие изменений и обновляет представление (DOM).
+
+В Angular есть две основные стратегии:Default (по умолчанию),OnPush.
+1. Default 
+Это стандартное поведение Angular. При любом событии, например, клике, таймере, ответе с сервера — Angular проверяет все компоненты, чтобы увидеть, изменились ли их данные, и обновляет интерфейс.
+
+2. OnPush
+Здесь Angular проверяет изменения только если:
+Входящие @Input() свойства компонента изменились (по ссылке).
+Было событие внутри компонента (например, клик).
+Или вручную вызвать проверку изменений.
+------------------------------
+Пример:
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-user',
+  template: `
+    <h2>{{ user.name }}</h2>
+    <p>{{ user.age }} лет</p>
+    <button (click)="changeAge()">Изменить возраст</button>
+  `,
+  // changeDetection: ChangeDetectionStrategy.Default // Это значение по умолчанию, можно не писать.
+})
+export class UserComponent {
+  user = {
+    name: 'Иван',
+    age: 30
+  };
+
+  changeAge() {
+    this.user.age = 31; // Изменяем свойство объекта
+  }
+}
+Что происходит: Когда нажимаем на кнопку , Angular запустит механизм обнаружения изменений для ВСЕГО ПРИЛОЖЕНИЯ. Даже если другие компоненты не связаны с user.age, они тоже будут проверены.
+
+С onPush:
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+
+@Component({
+  selector: 'app-user',
+  template: `
+    <h2>{{ user.name }}</h2>
+    <p>{{ user.age }} лет</p>
+    <button (click)="changeAge()">Изменить возраст</button>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush // <- Включаем волшебный режим!
+})
+export class UserComponent {
+  user = {
+    name: 'Иван',
+    age: 30
+  };
+
+  changeAge() {
+    this.user.age = 31; // ПЛОХО! Так не сработает при OnPush!
+  }
+}
+Когда вызывается changeAge(), меняется  user.age = 31, но ссылка на user остается прежней.
+Angular с OnPush НЕ замечает изменений, потому что ссылка user не изменилась, и не обновляет DOM.
+
+Чтобы Angular увидел изменение, нужно создать новый объект и заменить user полностью:
+changeAge() {
+  this.user = { ...this.user, age: 31 }; 
+}
